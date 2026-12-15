@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MERO PASAL CART</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+
+<style>
+.cart-page{padding-top:45px;padding-bottom:70px}
+.cart-heading{text-align:center;color:#222;font-size:34px;margin-bottom:8px}
+.cart-intro{text-align:center;color:#777;margin-bottom:35px}
+.cart-table-wrap{overflow-x:auto}
+.cart-table{width:100%;border-collapse:collapse;min-width:520px}
+.cart-table th{background:#222;color:#fff;padding:15px;text-align:left}
+.cart-table th:nth-child(2),.cart-table th:nth-child(3){text-align:center}
+.cart-table td{padding:16px 12px;border-bottom:1px solid #eee;vertical-align:middle}
+.cart-table td:nth-child(2),.cart-table td:nth-child(3){text-align:center}
+.cart-info{display:flex;align-items:center;gap:15px;min-width:240px}
+.cart-info img{width:82px;height:82px;object-fit:contain;border-radius:8px;background:#fafafa}
+.cart-info p{color:#222;font-weight:600;margin-bottom:5px}
+.cart-info small{color:#777}
+.remove-item{display:inline-block;margin-top:6px;border:0;padding:0;background:none;color:#a77b24;cursor:pointer;font:inherit;font-size:13px}
+.remove-item:hover{text-decoration:underline;color:#222}
+.quantity-input{width:62px;padding:8px;border:1px solid #ddd;border-radius:6px;text-align:center}
+.empty-cart{text-align:center!important;padding:38px!important;color:#777}
+.cart-bottom{display:flex;justify-content:space-between;align-items:flex-start;gap:30px;margin-top:28px;flex-wrap:wrap}
+.cart-actions{display:flex;gap:15px;align-items:center;flex-wrap:wrap}
+.continue-shopping{color:#9b711f;font-weight:600}
+.clear-cart{background:#fff;border:1px solid #ddd;padding:10px 16px;border-radius:22px;cursor:pointer;color:#555}
+.clear-cart:hover{border-color:#c69a3a;color:#9b711f}
+.total-price{display:block;width:100%;max-width:360px;margin-left:auto}
+.total-price table{width:100%;border-top:2px solid #c69a3a}
+.total-price td{padding:10px 5px}
+.grand-total td{font-weight:700;font-size:18px;color:#222}
+.checkout-btn{width:100%;border:0;cursor:pointer;margin-top:20px}
+.checkout-note{font-size:12px;text-align:center;margin-top:10px;color:#888}
+@media(max-width:600px){.cart-heading{font-size:27px}.cart-bottom{display:block}.total-price{margin-top:28px}}
+</style>
+
+</head>
+<body>
+       <div class="container">
+          <div class="navbar">
+              <div class="logo">
+                  <a href="index.html"><img src="images/logo.png" width="125px"></a>
+              </div>
+              <nav>
+               <ul id="MenuItems">
+                   <li><a href="index.html">Home</a></li>
+                   <li><a href="products.html">Products</a></li>
+                   <li><a href="">About</a></li>
+                   <li><a href="">Contact</a></li>
+                   <li><a href="account.html">Account</a></li>
+               </ul>
+              </nav>
+              <a href="cart.html"><img src="images/cart.png" width="30px" height="30px"></a>
+              <img src="images/menu.png" onclick="menutoggle()" class="menu-icon">
+          </div>
+          
+       </div>
+       
+       
+
+<!-- Dynamic MEROPASAL shopping cart -->
+<main class="small-container cart-page">
+  <h1 class="cart-heading">Your Shopping Cart</h1>
+  <p class="cart-intro">Review your selected items before checkout.</p>
+  <div class="cart-table-wrap">
+    <table class="cart-table">
+      <thead><tr><th>Product</th><th>Quantity</th><th>Subtotal</th></tr></thead>
+      <tbody id="cartItems"><tr><td colspan="3" class="empty-cart">Your cart is empty.</td></tr></tbody>
+    </table>
+  </div>
+  <div class="cart-bottom">
+    <div class="cart-actions">
+      <a class="continue-shopping" href="products.html">Continue Shopping</a>
+      <button class="clear-cart" id="clearCart" type="button">Clear Cart</button>
+    </div>
+    <div class="total-price">
+      <table>
+        <tr><td>Subtotal</td><td id="cartSubtotal">NPR 0.00</td></tr>
+        <tr><td>Tax (13%)</td><td id="cartTax">NPR 0.00</td></tr>
+        <tr class="grand-total"><td>Total</td><td id="cartTotal">NPR 0.00</td></tr>
+      </table>
+      <button class="btn checkout-btn" id="checkoutButton" type="button">Proceed to Checkout &#8594;</button>
+      <p class="checkout-note">Demo checkout only. No payment will be processed.</p>
+    </div>
+  </div>
+</main>
+
+<!----------Footer---------------> 
+
+<div class="footer">
+    <div class="container">
+        <div class="row">
+            <div class="footer-col1">
+               <h3>Shop with MEROPASAL</h3>
+                <p>Fashion, footwear and accessories for your everyday style.</p>
+                <div class="app-logo">
+                    <img src="images/play-store.png">
+                    <img src="images/app-store.png">
+                </div>
+            </div>
+            <div class="footer-col2">
+               <img src="images/logo-white.png">
+                <p>Discover your style with MEROPASAL.</p>
+            </div>
+            <div class="footer-col3">
+               <h3>Follow Us</h3>
+                <ul>
+                    <li>Facebook</li>
+                    <li>Instagram</li>
+                </ul>
+            </div>
+        </div>
+        <hr>
+        <p class="copyright">&#169; 2027 MEROPASAL. All rights reserved.</p>
+    </div>
+    
+</div>
+
+
+
+<!-------------js for toggle menu-------------->
+
+
+<script>
+const CART_STORAGE_KEY = "meroshopCart";
+const money = value => "NPR " + new Intl.NumberFormat("en-IN", {
+  minimumFractionDigits: 2, maximumFractionDigits: 2
+}).format(Number(value) || 0);
+
+function getCart() {
+  try { return JSON.parse(localStorage.getItem(CART_STORAGE_KEY)) || []; }
+  catch (e) { return []; }
+}
+function saveCart(cart) {
+  localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
+  renderCart();
+}
+function renderCart() {
+  const body = document.getElementById("cartItems");
+  if (!body) return;
+  const cart = getCart();
+  body.replaceChildren();
+  let subtotal = 0;
+
+  if (!cart.length) {
+    const row = document.createElement("tr");
+    const cell = document.createElement("td");
+    cell.colSpan = 3;
+    cell.className = "empty-cart";
+    cell.textContent = "Your cart is empty. ";
+    const link = document.createElement("a");
+    link.href = "products.html";
+    link.textContent = "Start shopping";
+    cell.append(link);
+    row.append(cell);
+    body.append(row);
+  }
+
+  cart.forEach((item, index) => {
+    const price = Number(item.price) || 0;
+    const qty = Math.max(1, Number(item.quantity) || 1);
+    subtotal += price * qty;
+
+    const row = document.createElement("tr");
+    const productCell = document.createElement("td");
+    const info = document.createElement("div");
+    info.className = "cart-info";
+    const img = document.createElement("img");
+    img.src = item.image || "images/product-1.jpg";
+    img.alt = item.name || "Product";
+    const details = document.createElement("div");
+    const name = document.createElement("p");
+    name.textContent = item.name || "Product";
+    const priceText = document.createElement("small");
+    priceText.textContent = "Price: " + money(price);
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "remove-item";
+    remove.textContent = "Remove";
+    remove.addEventListener("click", () => {
+      const updated = getCart();
+      updated.splice(index, 1);
+      saveCart(updated);
+    });
+    details.append(name, priceText, document.createElement("br"), remove);
+    info.append(img, details);
+    productCell.append(info);
+
+    const qtyCell = document.createElement("td");
+    const input = document.createElement("input");
+    input.type = "number";
+    input.min = "1";
+    input.max = "99";
+    input.value = qty;
+    input.className = "quantity-input";
+    input.setAttribute("aria-label", "Quantity for " + (item.name || "product"));
+    input.addEventListener("change", () => {
+      const updated = getCart();
+      updated[index].quantity = Math.min(99, Math.max(1, Number(input.value) || 1));
+      saveCart(updated);
+    });
+    qtyCell.append(input);
+
+    const sumCell = document.createElement("td");
+    sumCell.textContent = money(price * qty);
+    row.append(productCell, qtyCell, sumCell);
+    body.append(row);
+  });
+
+  const tax = subtotal * 0.13;
+  document.getElementById("cartSubtotal").textContent = money(subtotal);
+  document.getElementById("cartTax").textContent = money(tax);
+  document.getElementById("cartTotal").textContent = money(subtotal + tax);
+}
+
+document.getElementById("clearCart")?.addEventListener("click", () => {
+  if (getCart().length && confirm("Remove all items from your cart?")) {
+    localStorage.removeItem(CART_STORAGE_KEY);
+    renderCart();
+  }
+});
+document.getElementById("checkoutButton")?.addEventListener("click", () => {
+  if (!getCart().length) {
+    alert("Your cart is empty. Please add a product first.");
+    return;
+  }
+  alert("This is a demo checkout. No payment has been processed.");
+});
+
+const MenuItems = document.getElementById("MenuItems");
+if (MenuItems) MenuItems.style.maxHeight = "0px";
+function menutoggle() {
+  if (!MenuItems) return;
+  MenuItems.style.maxHeight = MenuItems.style.maxHeight === "0px" ? "200px" : "0px";
+}
+renderCart();
+</script>
+
+
+
+
+</body>
+</html>
+
